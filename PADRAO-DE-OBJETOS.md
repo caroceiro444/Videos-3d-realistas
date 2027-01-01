@@ -10,3 +10,14 @@ Vale para todo objeto de todo vídeo. Primeiro procure em `web/objetos.js`. Se n
 6. **Material certo em cada parte.** Madeira com veios, metal com reflexo, barro fosco, vidro translúcido.
 7. **Medidas reais em metros**, base no chão, frente para +z.
 8. **Conferir na galeria** (`node galeria.mjs`) antes de usar no vídeo. Se parecer brinquedo ou bloco, refazer.
+
+## Regras de realismo de ambiente
+Resumo dos pedidos do dono do projeto (não é o texto original completo):
+
+- Nada de objeto genérico, em nenhum vídeo.
+- Carros com formato e detalhes de carro real (portas, vidros, rodas, faróis, retrovisores, acabamento).
+- Materiais físicos (PBR): cada superfície com textura, relevo e reflexo próprios.
+- Cidade com cara de cidade real, em ambiente aberto.
+- A pista fica livre: prédios, superfícies e objetos ficam na calçada.
+- Alternar planos do cenário com planos próximos dos personagens.
+- Conferir imagens antes de finalizar o vídeo.
