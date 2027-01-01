@@ -6,6 +6,18 @@ export const REACOES = {
   raiva: [['squint', 'hang'], ['stern', 'hip'], ['stubborn', 'point']],
   duvida: [['neutral', 'hang'], ['squint', 'temple'], ['shock', 'cheek']],
   dor: [['nervous', 'hang'], ['pained', 'belly'], ['dazed', 'up']],
+  tristeza: [['triste', 'hang'], ['choro', 'cheek'], ['choro_alto', 'up']],
+  amor: [['smile', 'hang'], ['emocionado', 'cheek'], ['apaixonado', 'up']],
+  encanto: [['smile_closed', 'hang'], ['surpresa_boa', 'cheek'], ['encantado', 'up']],
+  medo: [['nervous', 'hang'], ['medo', 'cheek'], ['pavor', 'up']],
+  furia: [['triste', 'hang'], ['stubborn', 'hip'], ['furioso', 'point']],
+  risada: [['smile', 'hang'], ['laugh', 'belly'], ['gargalhada', 'up']],
+  nojo: [['squint', 'hang'], ['nojo', 'cheek'], ['enjoado', 'belly']],
+  vergonha: [['nervous', 'hang'], ['smile_closed', 'temple'], ['vergonha', 'cheek']],
+  sono: [['stubborn', 'hang'], ['sono', 'cheek'], ['bocejo', 'up']],
+  confusao: [['squint', 'hang'], ['pensativo', 'temple'], ['confuso', 'up']],
+  orgulho: [['determinado', 'hang'], ['orgulhoso', 'hip'], ['piscadela', 'thumb']],
+  deboche: [['neutral', 'hang'], ['debochado', 'hip'], ['gargalhada', 'point']],
 };
 const OLHAR = 8, PASSO = 12; // quadros (30 por segundo)
 export const DURACAO = OLHAR + PASSO * 3 + 12;

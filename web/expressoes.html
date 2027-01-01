@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0"><script type="module">
+import * as T from './toon.js';
+import { REACOES } from './reacao.js';
+const nomes = ['choro','choro_alto','emocionado','apaixonado','encantado','furioso','vergonha','nojo','enjoado','medo','pavor','sono','bocejo','piscadela','debochado','orgulhoso','determinado','confuso','pensativo','triste','gargalhada','surpresa_boa'];
+const W = 320, H = 300, col = 6; const c = document.createElement('canvas'); c.width = W * col; c.height = H * Math.ceil(nomes.length / col); const o = c.getContext('2d'); o.fillStyle = '#e9e4dc'; o.fillRect(0, 0, c.width, c.height);
+const quem = Object.keys(T.OUTFITS).find((k) => { const O = T.OUTFITS[k]; return !O.helmet && !O.hat && !O.beard && !O.moustache && !O.hood; }) || Object.keys(T.OUTFITS)[0];
+nomes.forEach((n, i) => { const card = document.createElement('canvas'); card.width = 600; card.height = 1000; T.romanFront(new T.Pen(card.getContext('2d')), quem, { expr: n, L: 'hang', R: 'hang', seed: 3 });
+  const x = (i % col) * W, y = Math.floor(i / col) * H; o.drawImage(card, 100, 130, 400, 360, x + 10, y, 300, 270);
+  o.fillStyle = '#241726'; o.font = 'bold 22px sans-serif'; o.textAlign = 'center'; o.fillText(n.replace('_', ' '), x + W / 2, y + H - 8); });
+window.png = c.toDataURL('image/jpeg', 0.92);
+</script></body>

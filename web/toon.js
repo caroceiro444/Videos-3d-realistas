@@ -2544,6 +2544,43 @@ const cobweb = (p, cx, cy, r, u) => {
 
 // ---- own cast: squarish "toast" heads, big glossy oval eyes, rosy cheeks, small nose, stubby mitten hands ----
 const squish = (H) => { H.b = H.a * 0.84; H.nTop = 2.9; H.nBot = 3.0; H.egg = 0.02; H.noise = 0.01; return H; };
+// ---- expressões extras (eye, brow [dentro, fora], mouth, extra = enfeites) ----
+const X = (a, b, brow, mouth, ...extra) => ({ eye: [a, b], brow, mouth, extra });
+Object.assign(FACE, {
+  choro: X("squeeze", "squeeze", [-4, 2], "wave", "lagrimas"), choro_alto: X("squeeze", "squeeze", [-5, 3], "O", "cachoeira"),
+  emocionado: X("dot", "dot", [-3, 1], "smile", "corado", "lagrimas"), apaixonado: X("small", "small", [-1, -2], "smileWide", "coracoes", "corado"),
+  encantado: X("small", "small", [-3, -2], "O", "estrelas"), furioso: X("slit", "slit", [6, -4], "teeth", "vermelho", "veia"),
+  vergonha: X("happy", "happy", [-3, 1], "wave", "corado", "corado", "gota"), nojo: X("slit", "lid", [4, 1], "wave", "verde"),
+  medo: X("shock", "shock", [-5, 2], "wave", "palido", "gota"), pavor: X("shock", "shock", [-6, 3], "O", "palido", "gota", "riscos"),
+  sono: X("dash", "dash", [1, 1], "dash", "zzz"), bocejo: X("squeeze", "squeeze", [-3, -1], "O", "zzz"),
+  piscadela: X("dot", "happy", [-1, -2], "smirk"), debochado: X("lid", "lid", [2, -4], "smirk"),
+  orgulhoso: X("happy", "happy", [-2, -3], "smirk", "brilho"), determinado: X("dot", "dot", [5, -3], "smirk", "brilho"),
+  confuso: X("dot", "small", [-4, 2], "wave", "pergunta"), pensativo: X("lid", "lid", [-3, 2], "dash", "pontinhos"),
+  triste: X("lid", "lid", [-5, 3], "frown"), gargalhada: X("squeeze", "squeeze", [-3, -3], "laugh", "corado", "lagrimas"),
+  surpresa_boa: X("dot", "dot", [-4, -4], "O", "brilho", "corado"), enjoado: X("spiral", "spiral", [-2, 2], "wave", "verde", "gota"),
+});
+function enfeites(p, cx, cy, u, fx, lista) {
+  const olho = (s) => fx + s * 17 * u, azul = "#6fc3ff";
+  const gota = (x, y, r) => { taper(p, [x, y - r * 2.1], [x, y], 0.5 * u, r * 1.8, azul); p.ell(x, y, r, r, azul, 1.6 * u); };
+  const estrela = (x, y, r, cor) => { for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + i * Math.PI * 2 / 5; taper(p, [x, y], [x + Math.cos(a) * r, y + Math.sin(a) * r], r * 0.72, 0.6 * u, cor); } p.dot(x, y, r * 0.36, cor); };
+  for (const e of lista) {
+    if (e === "lagrimas") for (const s of [-1, 1]) gota(olho(s) + s * 7 * u, cy + 17 * u, 4 * u);
+    if (e === "cachoeira") for (const s of [-1, 1]) { taper(p, [olho(s) + s * 3 * u, cy + 3 * u], [olho(s) + s * 12 * u, cy + 42 * u], 5 * u, 11 * u, azul); gota(olho(s) + s * 16 * u, cy + 47 * u, 4.5 * u); }
+    if (e === "coracoes") for (const s of [-1, 1]) { const x = olho(s), y = cy; for (const k of [-1, 1]) p.ell(x + k * 4.6 * u, y - 3 * u, 5.8 * u, 5.8 * u, "#ef2f5b", 0); taper(p, [x, y - u], [x, y + 11 * u], 20 * u, 0.6 * u, "#ef2f5b"); p.dot(x - 5 * u, y - 5 * u, 1.8 * u, "#ffffff"); }
+    if (e === "estrelas") for (const s of [-1, 1]) estrela(olho(s), cy, 12.5 * u, "#ffc61a");
+    if (e === "corado") for (const s of [-1, 1]) p.ell(olho(s) + s * 9 * u, cy + 15 * u, 10 * u, 6 * u, "#e8475f77", 0);
+    if (e === "veia") { const x = cx + 34 * u, y = cy - 34 * u; for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) p.stroke([[x + a * 9 * u, y + b * 3 * u], [x + a * 3 * u, y + b * 3 * u], [x + a * 3 * u, y + b * 9 * u]], 3.2 * u, "#d8202a"); }
+    if (e === "vermelho") p.ell(cx, cy + 4 * u, 40 * u, 30 * u, "#e0202040", 0);
+    if (e === "verde") p.ell(cx, cy + 14 * u, 36 * u, 22 * u, "#4f9d3a4d", 0);
+    if (e === "palido") { p.ell(cx, cy - 6 * u, 40 * u, 24 * u, "#5a7fd04d", 0); for (let i = -2; i <= 2; i++) p.stroke([[fx + i * 7 * u, cy - 32 * u], [fx + i * 7 * u, cy - 21 * u]], 1.6 * u, "#33508f"); }
+    if (e === "gota") gota(cx + 40 * u, cy - 14 * u, 5 * u);
+    if (e === "riscos") for (const s of [-1, 1]) for (const k of [-1, 0, 1]) p.stroke([[cx + s * 52 * u, cy + k * 12 * u - 20 * u], [cx + s * 65 * u, cy + k * 19 * u - 22 * u]], 3 * u, INK);
+    if (e === "brilho") { estrela(cx + 46 * u, cy - 30 * u, 9 * u, "#ffd84a"); estrela(cx - 48 * u, cy - 16 * u, 6 * u, "#ffd84a"); }
+    if (e === "zzz") for (let i = 0; i < 3; i++) { const t = (5 + i * 2) * u, x = cx + (38 + i * 12) * u, y = cy - (26 + i * 16) * u; p.stroke([[x - t, y - t], [x + t, y - t], [x - t, y + t], [x + t, y + t]], 2.8 * u, INK); }
+    if (e === "pergunta") { const x = cx + 46 * u, y = cy - 38 * u; p.stroke([[x - 7 * u, y - 7 * u], [x - 3 * u, y - 13 * u], [x + 5 * u, y - 13 * u], [x + 8 * u, y - 6 * u], [x, y + u], [x, y + 6 * u]], 4.5 * u, INK); p.dot(x, y + 14 * u, 3 * u, INK); }
+    if (e === "pontinhos") for (let i = 0; i < 3; i++) p.dot(cx + (36 + i * 11) * u, cy - (28 + i * 9) * u, (2.5 + i) * u, INK);
+  }
+}
 const ownFace = (p, cx, cy, W, expr, facing, look, lid, brim, skin, moustache, stout = false) => {
   const u = W / 100, F = FACE[expr], fx = cx + 7 * u * facing;
   for (const side of [-1, 1]) {
@@ -2566,6 +2603,7 @@ const ownFace = (p, cx, cy, W, expr, facing, look, lid, brim, skin, moustache, s
   mouth(p, F.mouth, cx + 8 * u * facing, cy + 24 * u, u);
   if (moustache) for (const s of [-1, 1]) taper(p, [cx + 8 * u * facing + s * 2 * u, cy + 17 * u], [cx + 8 * u * facing + s * (stout ? 22 : 18) * u, cy + (stout ? 14 : 19) * u], stout ? 6.5 * u : 5.5 * u, 2 * u, moustache);
   if (expr === "nervous") p.ell(cx + 42 * u * (facing || 1), cy - 22 * u, 3 * u, 5 * u, "#9fd4ff", 2 * u);
+  if (F.extra) enfeites(p, cx, cy, u, fx, F.extra);
 };
 
 /** front-facing Roman-era character. opts: expr, blink, look, facing, seed, L/R arm poses, tilt, headTilt, bob, nohelmet, light */
