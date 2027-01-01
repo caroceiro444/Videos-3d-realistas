@@ -4,7 +4,7 @@ import { OBJETOS } from './objetos.js';
 const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(480, 480); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
 const env = new THREE.Scene(); env.add(new THREE.Mesh(new THREE.SphereGeometry(10, 32, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, vertexShader: 'varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec3 p;void main(){vec3 d=normalize(p);vec3 c=mix(vec3(.25,.23,.2),vec3(.85,.9,1.),smoothstep(-.2,.8,d.y));c+=vec3(3.)*pow(max(dot(d,normalize(vec3(.6,.6,.5))),0.),80.);gl_FragColor=vec4(c,1.);}' })));
 const envTex = new THREE.PMREMGenerator(r).fromScene(env, 0.02).texture;
-const saida = document.createElement('canvas'); saida.width = 2400; saida.height = 1040; const o = saida.getContext('2d'); o.fillStyle = '#e9e4dc'; o.fillRect(0, 0, 2400, 1040);
+const saida = document.createElement('canvas'); saida.width = 2400; saida.height = 520 * Math.ceil(Object.keys(OBJETOS).length / 5); const o = saida.getContext('2d'); o.fillStyle = '#e9e4dc'; o.fillRect(0, 0, 2400, saida.height);
 Object.entries(OBJETOS).forEach(([nome, fn], i) => {
   const s = new THREE.Scene(); s.background = new THREE.Color('#e9e4dc'); s.environment = envTex;
   const sol = new THREE.DirectionalLight('#fff2dd', 2.6); sol.position.set(3, 6, 4); sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048); sol.shadow.normalBias = 0.02; s.add(sol, new THREE.HemisphereLight('#dfe8ff', '#8a7a66', 0.5));
