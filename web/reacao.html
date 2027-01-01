@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0"><script type="module">
+import * as T from './toon.js';
+import { reacao } from './reacao.js';
+const W = 300, H = 500, tipos = ['susto', 'alegria', 'raiva'], quadros = [4, 14, 26, 42], nomes = ['olha', '1ª', '2ª', '3ª exagerada'];
+const c = document.createElement('canvas'); c.width = W * 4; c.height = H * tipos.length; const o = c.getContext('2d'); o.fillStyle = '#e9e4dc'; o.fillRect(0, 0, c.width, c.height);
+const quem = Object.keys(T.OUTFITS)[0];
+tipos.forEach((tipo, l) => quadros.forEach((t, i) => {
+  const r = reacao(t, tipo), card = document.createElement('canvas'); card.width = 600; card.height = 1000; const p = new T.Pen(card.getContext('2d'));
+  T.romanFront(p, quem, { expr: r.expr, L: r.L, R: r.R, facing: r.facing, headTilt: r.headTilt, blink: r.blink, bob: r.bob, wv: 0, step: 0, seed: 3, lift: 0.6 });
+  o.save(); o.translate(i * W + W / 2, l * H + H - 30); o.scale(r.escala * 0.45, r.escala * 0.45); o.drawImage(card, -300, -975); o.restore();
+  o.fillStyle = '#241726'; o.font = 'bold 22px sans-serif'; o.textAlign = 'center'; o.fillText(tipo + ': ' + nomes[i], i * W + W / 2, l * H + H - 6);
+}));
+window.png = c.toDataURL('image/jpeg', 0.92);
+</script></body>
