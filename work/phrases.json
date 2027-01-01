@@ -1,0 +1,213 @@
+{
+ "duration": 41.87425,
+ "frames30": 1256,
+ "source": "silence-align (cost 2.41)",
+ "segments": [
+  [
+   0.0,
+   1.83005
+  ],
+  [
+   1.98215,
+   4.02195
+  ],
+  [
+   4.60798,
+   6.27342
+  ],
+  [
+   6.4832,
+   7.81483
+  ],
+  [
+   8.31868,
+   11.2105
+  ],
+  [
+   11.5259,
+   12.4821
+  ],
+  [
+   12.6376,
+   13.7311
+  ],
+  [
+   13.8687,
+   14.7556
+  ],
+  [
+   15.2637,
+   17.6595
+  ],
+  [
+   18.0602,
+   18.9901
+  ],
+  [
+   19.1511,
+   20.4571
+  ],
+  [
+   20.9277,
+   21.5335
+  ],
+  [
+   21.6716,
+   22.9381
+  ],
+  [
+   23.1037,
+   23.4027
+  ],
+  [
+   23.8052,
+   24.3551
+  ],
+  [
+   24.5263,
+   26.0127
+  ],
+  [
+   26.2023,
+   26.8187
+  ],
+  [
+   26.995,
+   27.5245
+  ],
+  [
+   27.958,
+   29.3012
+  ],
+  [
+   29.747,
+   31.1513
+  ],
+  [
+   31.5095,
+   32.8894
+  ],
+  [
+   33.1944,
+   34.3654
+  ],
+  [
+   34.7978,
+   35.3341
+  ],
+  [
+   35.6636,
+   36.0797
+  ],
+  [
+   36.5243,
+   38.2741
+  ],
+  [
+   38.5579,
+   41.6082
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "O primeiro sem\u00e1foro do mundo explodiu na cara de um policial.",
+   "s": 0.0,
+   "e": 4.022
+  },
+  {
+   "text": "Imagine um tr\u00e2nsito como esse,",
+   "s": 4.608,
+   "e": 6.273
+  },
+  {
+   "text": "s\u00f3 que de carruagens.",
+   "s": 6.483,
+   "e": 7.815
+  },
+  {
+   "text": "Era Londres, em mil oitocentos e sessenta e oito,",
+   "s": 8.319,
+   "e": 11.21
+  },
+  {
+   "text": "e atravessar a rua perto do Parlamento dava medo.",
+   "s": 11.526,
+   "e": 14.756
+  },
+  {
+   "text": "A\u00ed um homem das ferrovias teve uma ideia:",
+   "s": 15.264,
+   "e": 17.66
+  },
+  {
+   "text": "usar na rua os sinais dos trens.",
+   "s": 18.06,
+   "e": 20.457
+  },
+  {
+   "text": "De dia,",
+   "s": 20.928,
+   "e": 21.534
+  },
+  {
+   "text": "um policial comandava tudo.",
+   "s": 21.672,
+   "e": 23.403
+  },
+  {
+   "text": "\u00c0 noite,",
+   "s": 23.805,
+   "e": 24.355
+  },
+  {
+   "text": "acendiam luzes a g\u00e1s,",
+   "s": 24.526,
+   "e": 26.013
+  },
+  {
+   "text": "vermelha e verde.",
+   "s": 26.202,
+   "e": 27.524
+  },
+  {
+   "text": "Parecia genial.",
+   "s": 27.958,
+   "e": 29.301
+  },
+  {
+   "text": "Durou menos de um m\u00eas.",
+   "s": 29.747,
+   "e": 31.151
+  },
+  {
+   "text": "O g\u00e1s come\u00e7ou a vazar,",
+   "s": 31.509,
+   "e": 32.889
+  },
+  {
+   "text": "e ningu\u00e9m percebeu.",
+   "s": 33.194,
+   "e": 34.365
+  },
+  {
+   "text": "At\u00e9 que,",
+   "s": 34.798,
+   "e": 35.334
+  },
+  {
+   "text": "bum!",
+   "s": 35.664,
+   "e": 36.08
+  },
+  {
+   "text": "O policial saiu queimado,",
+   "s": 36.524,
+   "e": 38.274
+  },
+  {
+   "text": "e Londres ficou d\u00e9cadas sem querer saber de sem\u00e1foro.",
+   "s": 38.558,
+   "e": 41.608
+  }
+ ]
+}
