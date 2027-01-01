@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#222"><script type="module">
+import * as THREE from './lib/three.module.js';
+import { OBJETOS } from './objetos.js';
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(480, 480); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
+const env = new THREE.Scene(); env.add(new THREE.Mesh(new THREE.SphereGeometry(10, 32, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, vertexShader: 'varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec3 p;void main(){vec3 d=normalize(p);vec3 c=mix(vec3(.25,.23,.2),vec3(.85,.9,1.),smoothstep(-.2,.8,d.y));c+=vec3(3.)*pow(max(dot(d,normalize(vec3(.6,.6,.5))),0.),80.);gl_FragColor=vec4(c,1.);}' })));
+const envTex = new THREE.PMREMGenerator(r).fromScene(env, 0.02).texture;
+const saida = document.createElement('canvas'); saida.width = 2400; saida.height = 1040; const o = saida.getContext('2d'); o.fillStyle = '#e9e4dc'; o.fillRect(0, 0, 2400, 1040);
+Object.entries(OBJETOS).forEach(([nome, fn], i) => {
+  const s = new THREE.Scene(); s.background = new THREE.Color('#e9e4dc'); s.environment = envTex;
+  const sol = new THREE.DirectionalLight('#fff2dd', 2.6); sol.position.set(3, 6, 4); sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048); sol.shadow.normalBias = 0.02; s.add(sol, new THREE.HemisphereLight('#dfe8ff', '#8a7a66', 0.5));
+  const chao = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.25 })); chao.rotation.x = -Math.PI / 2; chao.receiveShadow = true; s.add(chao);
+  const obj = nome === 'poste' ? fn(3) : fn(); s.add(obj);
+  const b = new THREE.Box3().setFromObject(obj), c = b.getCenter(new THREE.Vector3()), t = b.getSize(new THREE.Vector3()).length();
+  const cam = new THREE.PerspectiveCamera(30, 1, 0.05, 100); cam.position.set(c.x + t * 1.05, c.y + t * 0.62, c.z + t * 1.45); cam.lookAt(c); r.render(s, cam);
+  const x = (i % 5) * 480, y = Math.floor(i / 5) * 520; o.drawImage(r.domElement, x, y); o.fillStyle = '#241726'; o.font = 'bold 34px sans-serif'; o.textAlign = 'center'; o.fillText(nome, x + 240, y + 505);
+});
+window.png = saida.toDataURL('image/jpeg', 0.92);
+</script></body>
