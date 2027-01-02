@@ -34,3 +34,5 @@ Nível de detalhe a buscar nos próximos vídeos, sempre com cenas e personagens
 - Objetos que contam a história em close (cardápio, placa, dinheiro, molhos, pratos).
 - Alternar plano aberto e close, com fundo desfocado.
 - Legenda de uma palavra por vez, no terço de baixo.
+
+Análise em números: `analise/referencia-01.md`.
