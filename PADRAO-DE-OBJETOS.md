@@ -21,3 +21,16 @@ Resumo dos pedidos do dono do projeto (não é o texto original completo):
 - A pista fica livre: prédios, superfícies e objetos ficam na calçada.
 - Alternar planos do cenário com planos próximos dos personagens.
 - Conferir imagens antes de finalizar o vídeo.
+
+## Referência de acabamento (enviada em 01/01/2027)
+
+Nível de detalhe a buscar nos próximos vídeos, sempre com cenas e personagens próprios (não copiar os planos da referência):
+
+- Luz de fim de tarde, quente e contrastada, com lâmpadas e vitrines acesas.
+- Fachadas de tijolo com janelas, peitoris, molduras, toldos listrados e letreiros legíveis.
+- Lojas com interior visível; cenas internas com mesas, cadeiras, luminárias pendentes e relógio na parede.
+- Calçada em placas, com rachaduras, manchas e meio-fio.
+- Árvores com folhas individuais, folhas caídas, fumaça da comida.
+- Objetos que contam a história em close (cardápio, placa, dinheiro, molhos, pratos).
+- Alternar plano aberto e close, com fundo desfocado.
+- Legenda de uma palavra por vez, no terço de baixo.
